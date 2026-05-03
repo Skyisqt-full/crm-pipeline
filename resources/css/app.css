@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-crm-bg: #F6F7F9;
+    --color-crm-surface: #FFFFFF;
+    --color-crm-text: #172026;
+    --color-crm-muted: #65727C;
+    --color-crm-border: #DDE3E8;
+    --color-crm-primary: #1D6F73;
+    --color-crm-primary-dark: #124D52;
+    --color-crm-steel: #335C7A;
+    --color-crm-won: #2F8F5B;
+    --color-crm-lost: #B65A5A;
+    --color-crm-warning: #B7791F;
+}
+
+@layer base {
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body {
+        @apply bg-crm-bg text-crm-text antialiased;
+    }
+
+    a,
+    button,
+    input,
+    select,
+    textarea {
+        @apply transition duration-150 ease-out;
+    }
+}
+
+@layer components {
+    .crm-page {
+        @apply h-full min-h-0 overflow-hidden;
+    }
+
+    .crm-panel {
+        @apply rounded-lg border border-crm-border bg-white shadow-[0_1px_2px_rgba(23,32,38,0.04)];
+    }
+
+    .crm-input {
+        @apply w-full rounded-md border border-crm-border bg-white px-3 py-1.5 text-sm text-crm-text outline-none placeholder:text-slate-400 focus:border-crm-primary focus:ring-2 focus:ring-crm-primary/15;
+    }
+
+    .crm-label {
+        @apply mb-1 block text-[11px] font-semibold uppercase text-crm-muted;
+    }
+
+    .crm-btn-primary {
+        @apply inline-flex items-center justify-center rounded-md bg-crm-primary px-3 py-1.5 text-sm font-semibold text-white hover:bg-crm-primary-dark focus:outline-none focus:ring-2 focus:ring-crm-primary/25;
+    }
+
+    .crm-btn-secondary {
+        @apply inline-flex items-center justify-center rounded-md border border-crm-border bg-white px-3 py-1.5 text-sm font-semibold text-crm-text hover:border-crm-primary/40 hover:text-crm-primary focus:outline-none focus:ring-2 focus:ring-crm-primary/15;
+    }
+
+    .crm-table th {
+        @apply border-b border-crm-border bg-slate-50 px-3 py-1.5 text-left text-xs font-semibold uppercase text-crm-muted;
+    }
+
+    .crm-table td {
+        @apply border-b border-slate-100 px-3 py-2 text-sm align-middle;
+    }
+
+    .crm-sidebar-link {
+        @apply flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-white hover:text-crm-primary;
+    }
+
+    .crm-sidebar-link-active {
+        @apply bg-white text-crm-primary shadow-[0_1px_2px_rgba(23,32,38,0.06)];
+    }
+}
